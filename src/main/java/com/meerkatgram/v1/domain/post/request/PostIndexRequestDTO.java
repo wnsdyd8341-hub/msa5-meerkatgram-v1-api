@@ -9,6 +9,7 @@ public record PostIndexRequestDTO(
         Integer page,
         Integer limit
 
+
 ) {
     public PostIndexRequestDTO{
         page = page!=null ? page : 0;
