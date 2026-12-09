@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.meerkatgram.v1.domain.post.mapper.PostMapper">
+    <resultMap id="postResultMap" type="com.meerkatgram.v1.domain.post.entity.Post">
+        <id column="id" property="id" />
+        <result column="user_id" property="userId" />
+        <result column="content" property="content" />
+        <result column="image" property="image" />
+        <result column="created_at" property="createdAt" />
+        <result column="updated_at" property="updatedAt" />
+        <result column="deleted_at" property="deletedAt" />
+    </resultMap>
+
+    <!-- 추상메소드의 이름이랑 같은걸 적으면 알아서 매핑해준다 -->
+    <select id="pagination" resultMap="postResultMap">
+        SELECT id, image
+        FROM posts
+        WHERE deleted_at IS NULL
+        ORDER BY created_at DESC , id DESC
+        LIMIT ${offset},${limit}
+    </select>
+
+</mapper>
