@@ -14,13 +14,45 @@
         <result column="deleted_at" property="deletedAt" />
     </resultMap>
 
+    <!-- 조인 결과 맵핑 : Post 컬럼은 자동 맵핑 , Author 컬럼은 author_ 접두사를 이용해서 맵핑  -->
+    <resultMap id="postWithAuthorResultMap" type="com.meerkatgram.v1.domain.post.entity.PostWithAuthor" autoMapping="true">
+        <id column="id" property="id"/>
+        <!-- 객체로 담은건 자동매핑이 안된다 그래서 association을 쓰는것 -->
+        <association property="author" javaType="com.meerkatgram.v1.domain.post.entity.Author">
+            <id property="id" column="author_id"></id> <!-- 정해진 규칙이라서 author_id로 지어줌 -->
+            <result property="nickname" column="author_nickname"></result>
+            <result property="profile" column="author_profile"></result>
+        </association>
+    </resultMap>
+
+
+    <!-- <resultMap id="countByPostIdResultMap" type="com.meerkatgram.v1.domain.post.entity." autoMapping="true"> -->
+    <!--     <id column="id" property="id"/> -->
+    <!--     &lt;!&ndash; 객체로 담은건 자동매핑이 안된다 그래서 association을 쓰는것 &ndash;&gt; -->
+    <!--     <association property="author" javaType="com.meerkatgram.v1.domain.post.entity.Author"> -->
+    <!--         <id property="id" column="author_id"></id> &lt;!&ndash; 정해진 규칙이라서 author_id로 지어줌 &ndash;&gt; -->
+    <!--         <result property="nickname" column="author_nickname"></result> -->
+    <!--         <result property="profile" column="author_profile"></result> -->
+    <!--     </association> -->
+    <!-- </resultMap> -->
+
     <!-- 추상메소드의 이름이랑 같은걸 적으면 알아서 매핑해준다 -->
     <select id="pagination" resultMap="postResultMap">
         SELECT id, image
         FROM posts
         WHERE deleted_at IS NULL
         ORDER BY created_at DESC , id DESC
-        LIMIT ${offset},${limit}
+        LIMIT #{offset},#{limit}
+    </select>
+
+
+    <select id="findWithAuthorById" resultMap="postWithAuthorResultMap">
+        SELECT posts.id , posts.user_id , posts.content , posts.image , posts.created_at , posts.updated_at, posts.deleted_at ,
+               users.id AS author_id , users.nickname AS author_nickname , users.profile AS author_profile
+        FROM posts
+            JOIN users
+                ON posts.user_id = users.id
+        WHERE posts.id = #{id} AND posts.deleted_at IS NULL;
     </select>
 
 </mapper>

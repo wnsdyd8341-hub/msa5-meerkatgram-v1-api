@@ -2,6 +2,7 @@ package com.meerkatgram.v1.domain.post.controller;
 
 
 import com.meerkatgram.v1.domain.post.request.PostIndexRequestDTO;
+import com.meerkatgram.v1.domain.post.response.PostDetailResponseDTO;
 import com.meerkatgram.v1.domain.post.response.PostPaginationResponseDTO;
 import com.meerkatgram.v1.domain.post.service.PostService;
 import com.meerkatgram.v1.global.response.GlobalResponseDTO;
@@ -31,12 +32,15 @@ public class PostController {
         return ResponseEntity.status(HttpStatus.OK).body(GlobalResponseDTO.success(result));
     }
 
+
     @GetMapping("/{id}")
-    public String show(
+    public ResponseEntity<GlobalResponseDTO<PostDetailResponseDTO>> show(
         @Min(value = 1) @PathVariable Long id
 
     ){
-        return String.format("게시글 상세 : %d " , id);
+        postService.getDetail(id);
+        PostDetailResponseDTO result = postService.getDetail(id);
+        return ResponseEntity.ok(GlobalResponseDTO.success(result));
     }
 
 
