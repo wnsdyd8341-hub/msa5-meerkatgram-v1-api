@@ -43,3 +43,13 @@ logging:
   level:
     root: info
     .com.meerkatgram.v1 : debug  # 에러 내용이 어디 단계부터 뜰지 설정
+
+# JWT
+jwt:
+  issuer: meerkat@meerkat.kr # 토큰 발급한 사람
+  type: JWT # 토근 종류
+  access-token-expiry: 1800000 # 단위 : 밀리초 (30분) 엑세스 토큰 유효기간
+  refresh-token-expiry: 604800000 # 리프레쉬 토큰 유효기간
+  header-key: Authorization # 엑세스 토큰이 요청이 올때 키 이름 (여기에 담아서 온다)
+  scheme: Bearer  # 엑세스 토큰이 요청이 올때    Bearer efaafaf.fafafa.fafafafa 처럼 구분 할수있는것
+  secret: ${JWT-SECRET}   # 토큰 서명/검증에 쓰는 비밀 키 (서버만 알아야 함, 환경변수로 주입)
